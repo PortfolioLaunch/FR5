@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karim Benali | Portfolio infirmier signature</title>
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg-soft:#0b1830;
+      --panel:rgba(10,18,32,0.74);
+      --panel-strong:rgba(8,15,28,0.9);
+      --line:rgba(255,255,255,0.08);
+      --text:#f6fbff;
+      --muted:#afc7dd;
+      --blue:#76a9ff;
+      --cyan:#7ce8ff;
+      --ice:#ddf8ff;
+      --violet:#99a8ff;
+      --shadow:0 30px 90px rgba(0,0,0,0.42);
+      --glow:0 0 0 1px rgba(124,232,255,0.12), 0 24px 70px rgba(64,146,255,0.16);
+      --radius-xl:34px;
+      --radius-lg:26px;
+      --radius-md:20px;
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      line-height:1.65;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(124,232,255,0.16), transparent 20%),
+        radial-gradient(circle at 88% 14%, rgba(118,169,255,0.15), transparent 16%),
+        radial-gradient(circle at 60% 48%, rgba(153,168,255,0.10), transparent 18%),
+        linear-gradient(180deg, #050c17 0%, #081120 32%, #091427 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,0.35), transparent 75%);
+      opacity:.22;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{font:inherit}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .glass{
+      background:linear-gradient(180deg, rgba(11,20,36,0.82), rgba(8,15,28,0.9));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glass::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(135deg, rgba(124,232,255,0.10), transparent 28%, rgba(118,169,255,0.10) 62%, transparent 100%);
+    }
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:80;
+      backdrop-filter:blur(20px);
+      background:rgba(5,10,19,0.72);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-inner{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-mark{
+      width:48px;height:48px;border-radius:18px;
+      display:grid;place-items:center;
+      color:#07111f;
+      font-weight:800;
+      background:linear-gradient(135deg, #dff9ff, #8edcff 45%, #91abff 100%);
+      box-shadow:var(--glow);
+    }
+
+    .brand-copy strong{
+      display:block;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-size:.78rem;
+      color:#d6f6ff;
+    }
+
+    .brand-copy span{
+      display:block;
+      color:#96b8d3;
+      font-size:.92rem;
+      margin-top:2px;
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .nav-links a{
+      padding:11px 15px;
+      border-radius:999px;
+      color:#d7ebfa;
+      font-size:.95rem;
+      transition:all .25s ease;
+    }
+
+    .nav-links a:hover{
+      background:rgba(124,232,255,0.08);
+      color:#fff;
+      transform:translateY(-2px);
+    }
+
+    .hero{padding:62px 0 22px;}
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.14fr) minmax(360px,.86fr);
+      gap:26px;
+      align-items:stretch;
+    }
+
+    .hero-copy{
+      padding:44px;
+      border-radius:var(--radius-xl);
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      color:#dafaff;
+      font-size:.78rem;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      font-weight:700;
+      background:rgba(124,232,255,0.08);
+      border:1px solid rgba(124,232,255,0.16);
+      margin-bottom:20px;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg, #95ebff, #8fa9ff);
+      box-shadow:0 0 18px rgba(124,232,255,0.5);
+    }
+
+    h1,h2,h3,h4{margin:0;line-height:1.08}
+
+    h1{
+      font-size:clamp(3rem, 5.5vw, 5.7rem);
+      letter-spacing:-.06em;
+      max-width:10ch;
+      margin-bottom:16px;
+    }
+
+    .title-gradient{
+      background:linear-gradient(90deg, #ffffff 0%, #dff8ff 18%, #97edff 54%, #9eb1ff 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+
+    .hero-copy > p{
+      max-width:60ch;
+      font-size:1.08rem;
+      color:#c6dbee;
+      margin:0 0 24px;
+    }
+
+    .action-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:24px;
+    }
+
+    .btn{
+      min-height:54px;
+      padding:0 20px;
+      border-radius:17px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:transform .24s ease, box-shadow .24s ease, background .24s ease, border-color .24s ease;
+      font-weight:700;
+    }
+
+    .btn:hover{transform:translateY(-3px)}
+
+    .btn-primary{
+      background:linear-gradient(135deg, #ebfdff 0%, #96ecff 45%, #98afff 100%);
+      color:#07111f;
+      box-shadow:0 16px 40px rgba(124,232,255,0.18);
+    }
+
+    .btn-secondary{
+      color:#eef8ff;
+      background:rgba(255,255,255,0.04);
+      border-color:rgba(255,255,255,0.08);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.06);
+      border-color:rgba(124,232,255,0.2);
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .stat{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.05);
+      transition:transform .25s ease,border-color .25s ease;
+    }
+
+    .stat:hover{
+      transform:translateY(-4px);
+      border-color:rgba(124,232,255,0.18);
+    }
+
+    .stat small{
+      display:block;
+      color:#8fb0ca;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.75rem;
+      margin-bottom:8px;
+    }
+
+    .stat strong{font-size:1.02rem}
+
+    .hero-visual{
+      border-radius:var(--radius-xl);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .portrait{
+      position:relative;
+      min-height:470px;
+      border-radius:30px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      background:
+        linear-gradient(180deg, rgba(6,12,24,0.05), rgba(6,12,24,0.44)),
+        url("Nurse model.png") center top/cover no-repeat;
+    }
+
+    .portrait::after{
+      content:"Présentation premium";
+      position:absolute;
+      left:18px;bottom:18px;
+      padding:10px 14px;
+      border-radius:999px;
+      color:#effbff;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      background:rgba(5,12,24,0.65);
+      border:1px solid rgba(124,232,255,0.16);
+    }
+
+    .floating-note{
+      border-radius:24px;
+      padding:22px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .floating-note small{
+      display:block;
+      color:#8fb0ca;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      margin-bottom:8px;
+    }
+
+    .floating-note p{margin:0;color:#d1e5f5;}
+
+    section{padding:18px 0 28px;}
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      margin-bottom:22px;
+    }
+
+    .section-head h2{
+      font-size:clamp(1.9rem, 3vw, 2.85rem);
+      letter-spacing:-.05em;
+      margin-bottom:8px;
+    }
+
+    .section-head p{
+      margin:0;
+      max-width:72ch;
+      color:var(--muted);
+    }
+
+    .about-grid,
+    .experience-grid,
+    .gallery-grid,
+    .docs-grid{
+      display:grid;
+      gap:22px;
+    }
+
+    .about-grid{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)}
+    .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gallery-grid{grid-template-columns:minmax(0,1fr) minmax(310px,.88fr)}
+    .docs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+    .panel{
+      border-radius:var(--radius-xl);
+      padding:30px;
+    }
+
+    .lead{
+      font-size:1.04rem;
+      color:#d7ebfa;
+    }
+
+    .signature-line{
+      margin-top:18px;
+      display:grid;
+      gap:12px;
+    }
+
+    .signature-item{
+      display:flex;
+      gap:14px;
+      padding:16px 18px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.05);
+      transition:transform .25s ease,border-color .25s ease;
+    }
+
+    .signature-item:hover{
+      transform:translateY(-4px);
+      border-color:rgba(124,232,255,0.18);
+    }
+
+    .signature-dot{
+      flex:0 0 12px;
+      height:12px;
+      margin-top:9px;
+      border-radius:999px;
+      background:linear-gradient(135deg, #9deeff, #96adff);
+      box-shadow:0 0 20px rgba(124,232,255,0.45);
+    }
+
+    .quote-box{
+      padding:28px;
+      border-radius:30px;
+      min-height:100%;
+    }
+
+    .quote{
+      font-size:1.28rem;
+      line-height:1.45;
+      letter-spacing:-.02em;
+      color:#ecfbff;
+      margin-bottom:18px;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .tag{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(124,232,255,0.08);
+      border:1px solid rgba(124,232,255,0.14);
+      color:#d9f9ff;
+      font-size:.9rem;
+    }
+
+    .timeline{display:grid;gap:14px;}
+
+    .timeline-item{
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.05);
+      position:relative;
+      overflow:hidden;
+      transition:transform .26s ease,border-color .26s ease,background .26s ease;
+    }
+
+    .timeline-item:hover{
+      transform:translateY(-4px);
+      border-color:rgba(124,232,255,0.18);
+      background:rgba(255,255,255,0.05);
+    }
+
+    .timeline-item time{
+      display:inline-block;
+      font-size:.77rem;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:#8cecff;
+      margin-bottom:8px;
+      font-weight:700;
+    }
+
+    .timeline-item h3{
+      font-size:1.12rem;
+      margin-bottom:8px;
+    }
+
+    .timeline-item p{margin:0;color:var(--muted);}
+
+    .showcase-main{
+      min-height:520px;
+      border-radius:36px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(4,10,18,0.10), rgba(4,10,18,0.72)),
+        url("national-cancer-institute-oM3o8sWsOOk-unsplash.jpg") center/cover no-repeat;
+    }
+
+    .showcase-content{
+      position:absolute;
+      inset:auto 24px 24px 24px;
+      border-radius:26px;
+      padding:24px;
+      background:rgba(6,13,25,0.6);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+    }
+
+    .mini-stack{display:grid;gap:18px;}
+
+    .mini-card{
+      min-height:248px;
+      border-radius:28px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:var(--shadow);
+      transition:transform .28s ease, filter .28s ease;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .mini-card:hover{
+      transform:translateY(-4px);
+      filter:saturate(1.08);
+    }
+
+    .mini-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(6,11,20,0.04), rgba(6,11,20,0.84));
+    }
+
+    .mini-card span{
+      position:absolute;
+      left:18px;
+      bottom:18px;
+      z-index:1;
+      font-weight:700;
+      font-size:1.03rem;
+    }
+
+    .credential-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .credential{
+      border-radius:28px;
+      padding:28px;
+      transition:transform .26s ease, border-color .26s ease;
+    }
+
+    .credential:hover{
+      transform:translateY(-5px);
+      border-color:rgba(124,232,255,0.18);
+    }
+
+    .credential small{
+      display:block;
+      color:#8fb0ca;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+
+    .credential strong{
+      display:block;
+      font-size:1.08rem;
+      margin-bottom:10px;
+    }
+
+    .credential p{margin:0;color:var(--muted);}
+
+    .doc-card{
+      border-radius:30px;
+      padding:28px;
+      transition:transform .26s ease,border-color .26s ease;
+    }
+
+    .doc-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(124,232,255,0.18);
+    }
+
+    .doc-card small{
+      display:block;
+      color:#8fb0ca;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    .doc-card h3{
+      font-size:1.25rem;
+      margin-bottom:8px;
+    }
+
+    .doc-card p{margin:0 0 18px;color:var(--muted);}
+
+    .preview{
+      position:relative;
+      min-height:340px;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+    }
+
+    .preview iframe{
+      width:100%;
+      height:340px;
+      border:0;
+      display:block;
+      pointer-events:none;
+      opacity:.96;
+    }
+
+    .preview-badge{
+      position:absolute;
+      right:14px;
+      bottom:14px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(5,12,23,0.76);
+      color:#e7fbff;
+      border:1px solid rgba(124,232,255,0.14);
+      font-size:.77rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .doc-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .premium-cta{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+      padding-top:10px;
+    }
+
+    .cta-panel{
+      padding:34px;
+      border-radius:34px;
+    }
+
+    .cta-panel h2{
+      font-size:clamp(2rem,3.2vw,3.2rem);
+      letter-spacing:-.05em;
+      margin-bottom:10px;
+    }
+
+    .cta-panel p{
+      margin:0 0 22px;
+      color:var(--muted);
+      max-width:58ch;
+    }
+
+    .cta-box{
+      border-radius:28px;
+      padding:28px;
+    }
+
+    .cta-box strong{
+      display:block;
+      margin-bottom:8px;
+      font-size:1.08rem;
+    }
+
+    .cta-box p{margin:0;color:var(--muted);}
+
+    .contact-list{
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .contact-list a,
+    .contact-list div{
+      padding:15px 18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.05);
+      color:#d8ebf9;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      z-index:120;
+      background:rgba(2,8,18,0.75);
+      backdrop-filter:blur(14px);
+    }
+
+    .modal.open{display:flex}
+
+    .modal-card{
+      width:min(1120px, 100%);
+      height:min(88vh, 860px);
+      border-radius:30px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      background:linear-gradient(180deg, rgba(7,15,29,0.98), rgba(5,12,24,0.98));
+      box-shadow:0 40px 90px rgba(0,0,0,0.5);
+      display:grid;
+      grid-template-rows:auto 1fr;
+    }
+
+    .modal-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:18px 22px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    .modal-close{
+      width:46px;height:46px;border:0;border-radius:14px;
+      background:rgba(255,255,255,0.06);
+      color:#fff;cursor:pointer;font-size:1.3rem;
+    }
+
+    .modal iframe{
+      width:100%;height:100%;border:0;background:#fff;
+    }
+
+    footer{
+      padding:42px 0 60px;
+      color:#89a9c3;
+      text-align:center;
+      font-size:.95rem;
+    }
+
+    @media (max-width: 1100px){
+      .hero-grid,.about-grid,.experience-grid,.gallery-grid,.docs-grid,.credential-grid,.premium-cta{
+        grid-template-columns:1fr;
+      }
+      .hero-stats{grid-template-columns:1fr}
+      h1{max-width:none}
+    }
+
+    @media (max-width: 760px){
+      .container{width:min(var(--max), calc(100% - 28px))}
+      .nav-inner{flex-direction:column;align-items:flex-start;padding:16px 0}
+      .hero{padding-top:40px}
+      .hero-copy,.hero-visual,.panel,.quote-box,.credential,.doc-card,.cta-panel,.cta-box{padding:22px}
+      .portrait{min-height:340px}
+      .showcase-main{min-height:380px}
+      .preview{min-height:260px}
+      .preview iframe{height:260px}
+      .modal{padding:12px}
+      .modal-card{height:min(92vh, 860px)}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">KB</div>
+        <div class="brand-copy">
+          <strong>Portfolio infirmier signature</strong>
+          <span>Présentation haut de gamme moderne pour candidatures internationales</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">Profil</a>
+        <a href="#experience">Expérience</a>
+        <a href="#showcase">Environnement médical</a>
+        <a href="#credentials">Atouts</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy glass">
+        <span class="eyebrow">Candidature soignée pour recruteurs exigeants</span>
+        <h1><span class="title-gradient">Karim Benali</span></h1>
+        <p>
+          Infirmier orienté qualité des soins, sécurité du patient et travail d’équipe, Karim Benali se distingue par une approche calme, rigoureuse et profondément humaine. Ce portfolio a été conçu pour présenter son profil de manière claire, crédible et mémorable à des hôpitaux, cliniques et établissements de santé à l’international.
+        </p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=karim.benali@email.com&amp;su=Prise%20de%20contact%20professionnelle&amp;body=Bonjour%20Monsieur%20Benali,%0A%0ANous%20souhaiterions%20%C3%A9changer%20avec%20vous%20au%20sujet%20d%E2%80%99une%20opportunit%C3%A9%20professionnelle.%0A%0ACordialement" rel="noopener" target="_blank">Contacter via Gmail</a>
+          <button class="btn btn-secondary open-modal" data-file="KARIM.pdf" data-title="Karim Benali — CV">Ouvrir le CV dans le portfolio</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <small>Localisation</small>
+            <strong>Rabat, Maroc</strong>
+          </div>
+          <div class="stat">
+            <small>Mobilité</small>
+            <strong>Opportunités internationales</strong>
+          </div>
+          <div class="stat">
+            <small>Positionnement</small>
+            <strong>Soins professionnels, humains et fiables</strong>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual glass">
+        <div class="portrait"></div>
+        <div class="floating-note">
+          <small>Ce que le recruteur doit retenir</small>
+          <p>
+            Une présentation premium ne remplace pas les compétences — elle les rend plus lisibles. Ici, l’objectif est simple : mettre en avant un profil sérieux, stable et prêt à s’intégrer dans un environnement médical exigeant.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Profil</h2>
+          <p>Un positionnement professionnel pensé pour inspirer confiance dès les premières secondes.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="panel glass">
+          <p class="lead">
+            <strong style="color:#f5fcff;">Karim Benali</strong> est présenté comme un professionnel de santé posé, consciencieux et tourné vers l’excellence opérationnelle. Son profil met en avant la qualité de l’accompagnement patient, la discipline dans l’exécution des soins et la capacité à travailler avec sérieux au sein d’équipes pluridisciplinaires.
+          </p>
+          <div class="signature-line">
+            <div class="signature-item">
+              <div class="signature-dot"></div>
+              <div>
+                <strong>Image professionnelle claire</strong><br/>
+                Le contenu met l’accent sur la fiabilité, la qualité d’exécution et le sens des responsabilités.
+              </div>
+            </div>
+            <div class="signature-item">
+              <div class="signature-dot"></div>
+              <div>
+                <strong>Lecture rapide pour recruteurs</strong><br/>
+                Les sections principales permettent d’identifier rapidement le niveau, les atouts et les documents clés.
+              </div>
+            </div>
+            <div class="signature-item">
+              <div class="signature-dot"></div>
+              <div>
+                <strong>Adéquation avec le secteur santé</strong><br/>
+                Le ton, le style et la structure reflètent le sérieux attendu dans les candidatures médicales internationales.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-box glass">
+          <div class="quote">
+            « Une bonne candidature dans le secteur médical ne doit pas seulement informer — elle doit rassurer. »
+          </div>
+          <p style="margin:0;color:var(--muted);">
+            Ce portfolio a été conçu pour projeter une image de stabilité, de professionnalisme et de confiance, en restant sobre, crédible et orienté résultats.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Sécurité du patient</span>
+            <span class="tag">Professionnalisme serein</span>
+            <span class="tag">Travail d’équipe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Vidéo de motivation</h2>
+          <p>Un support complémentaire pour humaniser la candidature et renforcer la confiance.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:22px;">
+        <div class="glass" style="padding:18px;border-radius:30px;">
+          <div style="position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000;">
+            <video controls style="width:100%;height:100%;object-fit:cover;">
+              <source src="Project video.mp4" type="video/mp4"/>
+            </video>
+          </div>
+        </div>
+        <div class="glass" style="padding:30px;border-radius:30px;display:flex;flex-direction:column;justify-content:center;">
+          <small style="color:#8fb0ca;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">Présentation personnelle</small>
+          <h3 style="font-size:1.6rem;margin-bottom:12px;">Pourquoi cette vidéo a de la valeur</h3>
+          <p style="color:var(--muted);margin-bottom:14px;">
+            Dans le secteur de la santé, les compétences techniques sont essentielles, mais la posture professionnelle l’est tout autant. La vidéo permet de percevoir la qualité de communication, le sérieux et la motivation du candidat.
+          </p>
+          <p style="color:var(--muted);">
+            Elle apporte une dimension humaine au dossier et peut faciliter la projection du recruteur dans une future collaboration.
+          </p>
+          <p style="margin-top:16px;"><strong>Disponible pour des opportunités professionnelles à l’international.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Expérience professionnelle &amp; formation</h2>
+          <p>Une lecture structurée pour mettre en évidence la cohérence du parcours et l’orientation métier.</p>
+        </div>
+      </div>
+      <div class="experience-grid">
+        <div class="panel glass">
+          <div class="timeline">
+            <div class="timeline-item">
+              <time>Expérience clinique</time>
+              <h3>Stage en clinique à Rabat</h3>
+              <p>Participation à la prise en charge des patients, appui aux processus cliniques et contribution au bon fonctionnement des activités quotidiennes dans un environnement médical encadré.</p>
+            </div>
+            <div class="timeline-item">
+              <time>Compétences comportementales</time>
+              <h3>Calme, empathie et sens des responsabilités</h3>
+              <p>Des qualités particulièrement recherchées dans les contextes où la précision, l’écoute et la confiance sont indispensables.</p>
+            </div>
+            <div class="timeline-item">
+              <time>Objectif professionnel</time>
+              <h3>Évoluer dans un établissement de santé à dimension internationale</h3>
+              <p>Avec une candidature solide, professionnelle et prête à répondre aux attentes d’un recrutement structuré.</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel glass">
+          <div class="timeline">
+            <div class="timeline-item">
+              <time>2020 — 2023</time>
+              <h3>Assistant médical certifié</h3>
+              <p>Académie médicale de Rabat</p>
+            </div>
+            <div class="timeline-item">
+              <time>Parcours académique</time>
+              <h3>Licence en gestion des soins de santé</h3>
+              <p>Université de Casablanca</p>
+            </div>
+            <div class="timeline-item">
+              <time>Valeur ajoutée</time>
+              <h3>Présentation rigoureuse et alignée avec les standards internationaux</h3>
+              <p>Une candidature qui met l’accent sur la fiabilité, la lisibilité du profil et la cohérence professionnelle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Environnement médical</h2>
+          <p>Une mise en scène visuelle qui rappelle les valeurs clés du secteur : précision, organisation et confiance.</p>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="showcase-main">
+          <div class="showcase-content">
+            <strong style="display:block;font-size:1.2rem;margin-bottom:8px;">Une présentation au service de la crédibilité professionnelle.</strong>
+            <p style="margin:0;color:#d4e9f8;">
+              L’objectif n’est pas simplement d’être moderne, mais de transmettre une impression de sérieux, de maîtrise et de qualité perçue, en cohérence avec les attentes des recruteurs du secteur médical.
+            </p>
+          </div>
+        </div>
+        <div class="mini-stack">
+          <div class="mini-card" style="background-image:url('clinical-environment.jpg');">
+            <span>Rigueur clinique</span>
+          </div>
+          <div class="mini-card" style="background-image:url('teamwork.jpg');">
+            <span>Collaboration de confiance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Atouts professionnels</h2>
+          <p>Des messages courts, concrets et orientés employeur pour renforcer la lisibilité du profil.</p>
+        </div>
+      </div>
+      <div class="credential-grid">
+        <div class="credential glass">
+          <small>Approche des soins</small>
+          <strong>Attention au patient et sens de l’écoute</strong>
+          <p>Une posture professionnelle fondée sur le respect, la qualité d’accompagnement et la relation humaine.</p>
+        </div>
+        <div class="credential glass">
+          <small>Mode de travail</small>
+          <strong>Fiable, structuré et orienté équipe</strong>
+          <p>Capacité à évoluer dans un cadre organisé, avec discipline, constance et collaboration.</p>
+        </div>
+        <div class="credential glass">
+          <small>Projection</small>
+          <strong>Disponible pour un parcours professionnel international</strong>
+          <p>Un profil présenté avec sérieux pour faciliter l’évaluation, l’entretien et la prise de contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>CV &amp; lettre de motivation</h2>
+          <p>
+            Les documents essentiels sont accessibles immédiatement, avec un aperçu intégré et une ouverture directe dans une fenêtre élégante au sein du portfolio.
+          </p>
+        </div>
+      </div>
+      <div class="docs-grid">
+        <article class="doc-card glass">
+          <small>CV</small>
+          <h3>Karim Benali — CV</h3>
+          <p>Un document clair, structuré et directement exploitable par un recruteur ou un service RH.</p>
+          <div class="preview">
+            <iframe src="KARIM.pdf#view=FitH"></iframe>
+            <div class="preview-badge">Aperçu uniquement</div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn btn-primary open-modal" data-file="KARIM.pdf" data-title="Karim Benali — CV">Ouvrir dans le portfolio</button>
+            <a class="btn btn-secondary" download href="KARIM.pdf">Télécharger</a>
+          </div>
+        </article>
+        <article class="doc-card glass">
+          <small>Lettre de motivation</small>
+          <h3>Lettre de motivation — Candidature internationale</h3>
+          <p>Une présentation complémentaire du projet professionnel, de la motivation et de la disponibilité.</p>
+          <div class="preview">
+            <iframe src="karim_cover_letter_germany.pdf#view=FitH"></iframe>
+            <div class="preview-badge">Aperçu uniquement</div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn btn-primary open-modal" data-file="karim_cover_letter_germany.pdf" data-title="Karim Benali — Lettre de motivation">Ouvrir dans le portfolio</button>
+            <a class="btn btn-secondary" download href="karim_cover_letter_germany.pdf">Télécharger</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container premium-cta">
+      <div class="cta-panel glass">
+        <h2>Une candidature qui inspire <span class="title-gradient">confiance</span> dès le premier regard</h2>
+        <p>
+          Cette version guide le recruteur à travers le profil, les documents et les coordonnées essentielles, avec une présentation plus maîtrisée, plus professionnelle et plus mémorable qu’un simple envoi de CV.
+        </p>
+        <div class="action-row" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=karim.benali@email.com&amp;su=Prise%20de%20contact%20professionnelle&amp;body=Bonjour%20Monsieur%20Benali,%0A%0ANous%20souhaiterions%20%C3%A9changer%20avec%20vous%20au%20sujet%20d%E2%80%99une%20opportunit%C3%A9%20professionnelle.%0A%0ACordialement" rel="noopener" target="_blank">Ouvrir Gmail</a>
+          <a class="btn btn-secondary" href="mailto:karim.benali@email.com">Envoyer un e-mail</a>
+        </div>
+      </div>
+      <div class="cta-box glass" id="contact-box">
+        <strong>Coordonnées directes</strong>
+        <p style="margin-bottom:18px;">
+          Disponible pour des postes en hôpital, clinique et autres structures de santé à l’international.
+        </p>
+        <div class="contact-list">
+          <a href="mailto:karim.benali@email.com">karim.benali@email.com</a>
+          <a href="tel:+212655189230">+212 655 189 230</a>
+          <div>Rabat, Maroc</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Portfolio infirmier signature — une présentation premium pensée pour renforcer la crédibilité d’une candidature internationale.
+  </footer>
+
+  <div class="modal" id="pdfModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Document</h3>
+        <button class="modal-close" id="closeModal" aria-label="Fermer">×</button>
+      </div>
+      <iframe id="modalFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('pdfModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalFrame = document.getElementById('modalFrame');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.open-modal').forEach(button => {
+      button.addEventListener('click', () => {
+        modalTitle.textContent = button.dataset.title || 'Document';
+        modalFrame.src = button.dataset.file + '#view=FitH';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function shutModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    closeModal.addEventListener('click', shutModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) shutModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) shutModal();
+    });
+  </script>
+</body>
+</html>
